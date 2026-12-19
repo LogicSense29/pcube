@@ -1,29 +1,40 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
+import {BrowserRouter, Routes, Route, Navigate, useParams} from 'react-router-dom';
 import './App.css';
-import DearFounder from './pages/DearFounder';
+import DearFounder from './pages/events/DearFounder';
 import Layout from './layout/Layout';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
+import Services from './pages/Services';
 import About from './pages/About';
 import Onboarding from './pages/Onboarding';
 import Contact from './pages/Contact';
+
+// Old links lived under /studio; keep them working.
+function StudioRedirect() {
+  const { '*': rest } = useParams();
+  return <Navigate to={`/${rest ?? ''}`} replace />;
+}
 
 function App() {
 
   return (
     <BrowserRouter>
       <Routes>
-        {/* Dear Founder event — main landing page */}
-        <Route index element={<DearFounder />} />
+        {/* Events */}
+        <Route path='events/dear-founder' element={<DearFounder />} />
 
-        {/* Existing site routes preserved under /studio */}
-        <Route path='studio' element={<Layout />}>
+        {/* Main site */}
+        <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path='about' element={<About />} />
           <Route path='portfolio' element={<Portfolio />} />
+          <Route path='services' element={<Services />} />
           <Route path='onboarding' element={<Onboarding />} />
           <Route path='contact-us' element={<Contact />} />
         </Route>
+
+        <Route path='studio/*' element={<StudioRedirect />} />
+        <Route path='*' element={<Navigate to='/' replace />} />
       </Routes>
     </BrowserRouter>
   );
