@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Logo from "/pcube-new-logo.png";
 
 const cols = [
-  ["Company", [["Home", "/"], ["About", "/about"], ["Projects", "/portfolio"], ["Services", "/services"], ["Blog", "#"], ["Career", "#"], ["Referral", "#"]]],
+  ["Company", [["Home", "/"], ["About", "/about"], ["Projects", "/portfolio"], ["Services", "/services"], ["Blog", "/blog"], ["Career", "/career"], ["Referral", "/referral"]]],
   ["Legal Pages", [["Privacy Policy", "#"], ["Terms of Service", "#"], ["Refund Policy", "#"]]],
   ["Socials", [["Instagram", "#"], ["LinkedIn", "#"], ["TikTok", "#"]]],
 ];

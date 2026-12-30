@@ -1,185 +1,110 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useAnimation } from "motion/react";
-import Services from "../components/Services";
-import LetBuild from "../components/LetBuild2";
-import PastProject from "../components/PastProject";
+import { Link } from "react-router-dom";
+import DarkPage from "../components/home/DarkPage";
+import PageHero from "../components/home/PageHero";
+import SectionHeading from "../components/home/SectionHeading";
+import SafeImg from "../components/home/SafeImg";
+import { services } from "../data/services";
 
+const pillars = [
+  ["Power", "The strength of clean, bold, confident visuals that instantly communicate."],
+  ["Precision", "The attention to detail that makes every element align, balance, and flow perfectly."],
+  ["Purpose", "The reason behind every design decision, the logic that makes the design work."],
+];
 
-  const services = [
-    "Brand Strategy",
-    "Web Development",
-    "Web Design",
-    "User Design",
-    "User Experience",
-    "Mobile Apps",
-    "E-Commerce Solutions",
-    "SEO Optimization",
-    "Brand Identity",
-    "Visual Identity",
-    "Exhibition Graphics",
-    "Signage & Wayfinding",
-    "Social Media Strategy",
-    "Campaign Strategy",
-    "Naming & Verbal Identity",
-    // "Editorial & Publications",
-  ];
-export default function About() {
-  const controls = useAnimation();
-  const [isHovered, setIsHovered] = useState(false);
+const values = [
+  ["Honesty & Transparency", "We communicate openly and work with integrity. No fluff, no hidden agendas."],
+  ["Aesthetic Excellence", "Beauty is not optional; it's a standard. Every piece is crafted to delight."],
+  ["Purpose-Driven", "Every design decision has meaning. We create solutions that solve problems."],
+  ["Precision", "We obsess over every element: layout, spacing, typography, color."],
+  ["Functionality", "Design must work. Practical, effective, and impactful media assets."],
+  ["Creativity with Impact", "Bold ideas brought to life while keeping them practical and purposeful."],
+  ["Client-Centric", "We listen, understand, and adapt our work to truly meet your needs."],
+  ["Reliability", "Trust PCUBE to deliver consistently high-quality work, on time."],
+];
 
-  useEffect(() => {
-    async function animate() {
-      await controls.start({
-        x: "-50%",
-        transition: { duration: 25, ease: "linear", repeat: Infinity },
-      });
-    }
-    animate();
-  }, [controls]);
-
+function About() {
   return (
-    <div className='bg-main-bg pt-24 overflow-hidden'>
-      {/* Mega Marquee */}
-      <div className='relative py-20 border-b border-slate-100'>
-        <motion.div
-          className='flex whitespace-nowrap'
-          animate={controls}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          style={{ width: "fit-content" }}>
-          <h2 className='text-[120px] md:text-[200px] lg:text-[300px] font-black uppercase tracking-tighter px-10'>
-            About <span className="text-gradient">PCUBE</span>
-          </h2>
-          <h2 className='text-[120px] md:text-[200px] lg:text-[300px] font-black uppercase tracking-tighter px-10 text-transparent border-outline opacity-20' style={{ WebkitTextStroke: "2px #6902FF" }}>
-            About PCUBE
-          </h2>
-          <h2 className='text-[120px] md:text-[200px] lg:text-[300px] font-black uppercase tracking-tighter px-10'>
-            About <span className="text-gradient">PCUBE</span>
-          </h2>
-          <h2 className='text-[120px] md:text-[200px] lg:text-[300px] font-black uppercase tracking-tighter px-10 text-transparent border-outline opacity-20' style={{ WebkitTextStroke: "2px #6902FF" }}>
-            About PCUBE
-          </h2>
-        </motion.div>
-      </div>
+    <DarkPage>
+      <PageHero eyebrow='About us' title='About PCUBE'>
+        We are the bridge between your perception and your reality.
+      </PageHero>
 
-      {/* The Brief - Brand Story */}
-      <div className='max-w-7xl mx-auto px-6 md:px-20 lg:px-32 py-32'>
-        <div className='grid lg:grid-cols-2 gap-20 items-center'>
-          <div className='relative'>
-            <div className="absolute -inset-4 bg-primary/5 rounded-[40px] blur-2xl" />
-            <img
-              src='https://img.freepik.com/free-photo/front-view-latin-friends-hanging-out_23-2151139477.jpg'
-              className='relative object-cover rounded-[32px] w-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-700'
-            />
-          </div>
-
-          <div className='space-y-8'>
-            <div className="inline-block px-4 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
-                Brand Story
-            </div>
-            <h3 className="text-4xl md:text-5xl font-black tracking-tight leading-tight">
-                Honest, Personal & <span className="text-gradient">Aesthetic-Driven</span>.
-            </h3>
-            <div className="space-y-6 text-slate-600 text-lg leading-relaxed text-justify">
-                <p>
-                  <b>PCUBE</b> was created from a simple truth: design should be beautiful — and it should work. No excuses. No complications. No empty storytelling.
-                </p>
-                <p>
-                  As a designer obsessed with aesthetics, clarity, and functionality, I (Praise Philips) built PCUBE around the things I value most: honesty, intentionality, and results. I don’t believe in designing for applause; I design for impact. Every visual, every layout, every interaction must feel good, look good, and work flawlessly in the real world.
-                </p>
-            </div>
-          </div>
+      {/* Brand story */}
+      <section className='mx-auto mt-28 grid max-w-[1200px] items-center gap-14 lg:grid-cols-2'>
+        <SafeImg
+          src='/Praise.png'
+          alt='Praise Philips, Creative Director'
+          fallbackLabel='P'
+          className='aspect-[4/5] w-full rounded-md object-cover'
+        />
+        <div className='space-y-6'>
+          <SectionHeading dark eyebrow='Brand story' title='Honest, personal & aesthetic-driven.' />
+          <p className='text-lg leading-relaxed text-white/75'>
+            <b className='text-white'>PCUBE</b> was created from a simple truth: design should be beautiful, and it
+            should work. No excuses. No complications. No empty storytelling.
+          </p>
+          <p className='text-lg leading-relaxed text-white/75'>
+            As a designer obsessed with aesthetics, clarity, and functionality, I (Praise Philips) built PCUBE around
+            the things I value most: honesty, intentionality, and results. I don't believe in designing for applause;
+            I design for impact. Every visual, every layout, every interaction must feel good, look good, and work
+            flawlessly in the real world.
+          </p>
         </div>
-      </div>
+      </section>
 
-      {/* Power Precision Purpose */}
-      <div className='bg-slate-50 py-32'>
-        <div className='max-w-7xl mx-auto px-6 md:px-20 lg:px-32'>
-          <div className="text-center mb-20">
-            <h2 className='text-4xl md:text-6xl font-black mb-6'>
-                The <span className="text-gradient">P3</span> Foundation
-            </h2>
-            <p className="text-slate-500 text-lg max-w-2xl mx-auto">Great design is built on three pillars: Power, Precision, and Purpose.</p>
-          </div>
-          
-          <div className='grid grid-cols-1 md:grid-cols-3 gap-10'>
-            {[
-              { title: "Power", desc: "The strength of clean, bold, confident visuals that instantly communicate." },
-              { title: "Precision", desc: "The attention to detail that makes every element align, balance, and flow perfectly." },
-              { title: "Purpose", desc: "The reason behind every design decision — the logic that makes the design work." }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group">
-                <div className="text-4xl font-black text-primary/10 group-hover:text-primary/20 transition-colors mb-6">0{idx + 1}</div>
-                <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* P3 */}
+      <section className='mx-auto mt-32 max-w-[1200px]'>
+        <SectionHeading dark eyebrow='What we stand on' title='The P3 Foundation' />
+        <div className='grid gap-3 md:grid-cols-3'>
+          {pillars.map(([title, desc], i) => (
+            <article key={title} className='relative rounded-2xl border border-white/10 bg-white/[0.04] p-8 pt-20'>
+              <span className='absolute right-6 top-4 text-6xl font-bold text-white/10'>0{i + 1}</span>
+              <h3 className='mb-3 text-2xl font-bold'>{title}</h3>
+              <p className='text-sm leading-relaxed text-white/65'>{desc}</p>
+            </article>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Brand Values */}
-      <div className='py-32'>
-        <div className='max-w-7xl mx-auto px-6 md:px-20 lg:px-32'>
-          <div className="mb-20">
-            <h2 className='text-4xl md:text-6xl font-black mb-6'>
-                PCUBE <span className="text-gradient">Values</span>
-            </h2>
-            <p className="text-slate-500 text-lg">Our commitment to excellence and integrity.</p>
-          </div>
-          
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8'>
-            {[
-              { title: "Honesty & Transparency", desc: "We communicate openly and work with integrity. No fluff, no hidden agendas." },
-              { title: "Aesthetic Excellence", desc: "Beauty is not optional; it’s a standard. Every piece is crafted to delight." },
-              { title: "Purpose-Driven", desc: "Every design decision has meaning. We create solutions that solve problems." },
-              { title: "Precision", desc: "We obsess over every element — layout, spacing, typography, color." },
-              { title: "Functionality", desc: "Design must work. Practical, effective, and impactful media assets." },
-              { title: "Creativity with Impact", desc: "Bold ideas brought to life while keeping them practical and purposeful." },
-              { title: "Client-Centric", desc: "We listen, understand, and adapt our work to truly meet your needs." },
-              { title: "Reliability", desc: "Trust PCUBE to deliver consistently high-quality work, on time." }
-            ].map((value, idx) => (
-              <div key={idx} className="p-8 rounded-3xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 shadow-none hover:shadow-lg transition-all duration-500">
-                <h4 className="text-lg font-bold mb-3">{value.title}</h4>
-                <p className="text-slate-500 text-sm leading-relaxed">{value.desc}</p>
-              </div>
-            ))}
-          </div>
+      {/* Values */}
+      <section className='mx-auto mt-32 max-w-[1200px]'>
+        <SectionHeading dark eyebrow='How we work' title='PCUBE Values' />
+        <div className='grid gap-3 sm:grid-cols-2 lg:grid-cols-4'>
+          {values.map(([title, desc]) => (
+            <article key={title} className='rounded-2xl border border-white/10 p-6 transition hover:border-primary/60 hover:bg-white/[0.04]'>
+              <h3 className='mb-2 text-base font-bold'>{title}</h3>
+              <p className='text-sm leading-relaxed text-white/60'>{desc}</p>
+            </article>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/* Services Section */}
-      <div className='bg-white py-32'>
-        <div className='max-w-7xl mx-auto px-6 md:px-20 lg:px-32'>
-          <div className="mb-20">
-            <h2 className='text-4xl md:text-6xl font-black mb-6'>
-                Our <span className="text-gradient">Capabilities</span>
-            </h2>
-            <p className="text-slate-500 text-lg">We provide a comprehensive suite of creative services.</p>
-          </div>
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-6'>
-            {services.map((service, idx) => (
-              <Services key={idx} title={service} />
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Capabilities: same list as the Services page */}
+      <section className='mx-auto mt-32 max-w-[1200px]'>
+        <SectionHeading dark eyebrow='What we do' title='Our Capabilities' />
+        <ul className='grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3'>
+          {services.map((s) => (
+            <li key={s.name} className='flex items-center gap-4 border-b border-white/15 py-5 text-lg'>
+              <span className='h-3 w-3 rounded-full bg-primary' />
+              {s.name}
+            </li>
+          ))}
+        </ul>
+        <Link to='/services' className='mt-8 inline-block text-lg text-[#0A63FF] transition hover:text-white'>
+          See all services
+        </Link>
+      </section>
 
-      {/* Past Projects */}
-      <div className='max-w-7xl mx-auto px-6 md:px-20 lg:px-32 py-32'>
-        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-            <h2 className='text-4xl md:text-6xl font-black'>
-                Past <span className="text-gradient">Projects</span>
-            </h2>
-            <p className="text-slate-500 max-w-sm text-right">A history of excellence and impactful brand transformations.</p>
-        </div>
-        <PastProject />
-      </div>
-
-      {/* Let's Build */}
-      <div className='bg-black py-40'>
-        <LetBuild />
-      </div>
-    </div>
+      <section className='mt-32 text-center'>
+        <p className='text-2xl tracking-tight md:text-3xl'>Let's build something</p>
+        <Link
+          to='/contact-us'
+          className='mt-6 inline-block rounded-full bg-cream px-8 py-4 text-xs font-bold uppercase tracking-widest text-primary transition hover:scale-105'>
+          Start a project
+        </Link>
+      </section>
+    </DarkPage>
   );
 }
+
+export default About;

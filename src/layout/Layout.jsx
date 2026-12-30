@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 function Layout() {
   // The redesigned pages render their own dark header and footer.
   const { pathname, hash } = useLocation();
-  const hasOwnChrome = ["/", "/services", "/portfolio"].includes(pathname);
+  const hasOwnChrome = ["/", "/about", "/services", "/portfolio", "/blog", "/career", "/referral"].includes(pathname);
 
   // Scroll to #anchors (e.g. /#services) after navigation.
   useEffect(() => {

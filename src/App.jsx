@@ -5,6 +5,9 @@ import Layout from './layout/Layout';
 import Home from './pages/Home';
 import Portfolio from './pages/Portfolio';
 import Services from './pages/Services';
+import Blog from './pages/Blog';
+import Career from './pages/Career';
+import Referral from './pages/Referral';
 import About from './pages/About';
 import Onboarding from './pages/Onboarding';
 import Contact from './pages/Contact';
@@ -29,6 +32,9 @@ function App() {
           <Route path='about' element={<About />} />
           <Route path='portfolio' element={<Portfolio />} />
           <Route path='services' element={<Services />} />
+          <Route path='blog' element={<Blog />} />
+          <Route path='career' element={<Career />} />
+          <Route path='referral' element={<Referral />} />
           <Route path='onboarding' element={<Onboarding />} />
           <Route path='contact-us' element={<Contact />} />
         </Route>
