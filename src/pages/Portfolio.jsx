@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import DarkPage from "../components/home/DarkPage";
+import PageHero from "../components/home/PageHero";
 import SafeImg from "../components/home/SafeImg";
 
 // Images go in /public/portfolio/<slug>.jpg
@@ -19,10 +20,8 @@ function Portfolio() {
   return (
     <DarkPage>
       <section className='mx-auto max-w-[1330px]'>
-        <header className='mb-16 text-center'>
-          <h1 className='text-4xl font-medium tracking-tight md:text-5xl'>Branding Projects</h1>
-          <p className='mt-4 text-[10px] font-bold uppercase tracking-[0.35em] text-white/80'>View all below</p>
-        </header>
+        <PageHero eyebrow='View all below' title='Branding Projects' />
+        <div className='mt-20' />
 
         <div className='grid gap-x-8 gap-y-14 md:grid-cols-2'>
           {projects.map((p) => (
