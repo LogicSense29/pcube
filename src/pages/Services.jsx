@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import DarkPage from "../components/home/DarkPage";
 import PageHero from "../components/home/PageHero";
 import { services } from "../data/services";
+import { CONTACT_EMAIL } from "../data/site";
 
 function Services() {
   const [query, setQuery] = useState("");
@@ -91,9 +92,9 @@ function Services() {
       <section className='mx-auto mt-32 max-w-[1300px] text-center'>
         <p className='text-2xl tracking-tight md:text-3xl'>Get In Touch</p>
         <a
-          href='mailto:hello@thepcubestudio.com'
+          href={`mailto:${CONTACT_EMAIL}`}
           className='mt-2 block break-words text-4xl font-bold tracking-[-0.05em] transition hover:text-cream sm:text-6xl lg:text-[96px] lg:leading-none'>
-          Hello@Thepcubestudio.Com
+          {CONTACT_EMAIL.replace(/^./, (c) => c.toUpperCase())}
         </a>
       </section>
     </DarkPage>
