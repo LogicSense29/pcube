@@ -9,9 +9,9 @@ const links = [
   { name: "About", to: "/about" },
   { name: "Portfolio", to: "/portfolio" },
   { name: "Services", to: "/services" },
-  { name: "Blog", to: "/#blog" },
-  { name: "Career", to: "/#career" },
-  { name: "Referral", to: "/#referral" },
+  { name: "Blog", to: "/blog" },
+  { name: "Career", to: "/career" },
+  { name: "Referral", to: "/referral" },
 ];
 
 function HomeHeader() {

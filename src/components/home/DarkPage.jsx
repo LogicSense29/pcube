@@ -1,7 +1,7 @@
 import HomeHeader from "./HomeHeader";
 import HomeFooter from "./HomeFooter";
 
-// Shared shell for the dark inner pages (Services, Portfolio):
+// Shared shell for the dark inner pages (About, Services, Portfolio, Blog, Career, Referral):
 // same header/footer as the home page, near-black content area.
 function DarkPage({ children }) {
   return (
