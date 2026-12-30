@@ -10,4 +10,6 @@ export const services = [
   { name: "Talking Head Videos", description: "Create professional, engaging videos that put your message and personality at the forefront." },
   { name: "Website Development", description: "Build modern, functional websites that give your brand a strong digital presence." },
   { name: "Social Media Design", description: "Create scroll stopping visuals that communicate your message and strengthen your brand online." },
+  // TODO: confirm copy with the team.
+  { name: "Printing", description: "Bring your brand into the real world with print that looks as sharp as it does on screen: stationery, flyers, packaging and merchandise." },
 ];
