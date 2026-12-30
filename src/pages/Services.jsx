@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ChevronLeft, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import DarkPage from "../components/home/DarkPage";
+import PageHero from "../components/home/PageHero";
 import { services } from "../data/services";
 
 function Services() {
@@ -19,9 +20,7 @@ function Services() {
   return (
     <DarkPage>
       <section className='mx-auto max-w-[1000px]'>
-        <h1 className='text-center text-6xl font-bold tracking-[-0.05em] md:text-[96px] md:leading-none'>
-          Our Services
-        </h1>
+        <PageHero title='Our Services' />
 
         <form
           role='search'
