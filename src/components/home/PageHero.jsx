@@ -7,8 +7,8 @@ function PageHero({ eyebrow, title, children }) {
           {eyebrow}
         </p>
       )}
-      <h1 className='text-balance text-5xl font-bold tracking-[-0.05em] md:text-[88px] md:leading-none'>{title}</h1>
-      {children && <p className='mx-auto mt-8 max-w-2xl text-lg leading-relaxed text-white/70'>{children}</p>}
+      <h1 className='text-balance text-4xl font-bold tracking-tight md:text-5xl'>{title}</h1>
+      {children && <p className='mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/70'>{children}</p>}
     </header>
   );
 }
